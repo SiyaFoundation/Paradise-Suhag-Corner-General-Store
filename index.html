@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paradise Suhag Corner & General Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --black: #050505;
+            --dark-grey: #121212;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(212, 175, 55, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background-color: var(--black); 
+            color: #fff; 
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Luxury Background Radiance */
+        .page-glow {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.15) 0%, transparent 80%);
+            pointer-events: none; z-index: -1;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 15px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; border-bottom: 1px solid var(--border);
+        }
+        .nav-logo { font-family: 'Cinzel', serif; color: var(--gold); letter-spacing: 2px; font-size: 0.9rem; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9));
+        }
+
+        .main-logo {
+            width: 350px; height: 350px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--gold);
+            padding: 5px;
+            background: #fff;
+            filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.5));
+            animation: breathe 4s infinite ease-in-out;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(212, 175, 55, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 0 50px rgba(212, 175, 55, 0.8); }
+        }
+
+        .hero h1 { font-family: 'Cinzel', serif; font-size: 4rem; color: var(--gold); margin-top: 20px; }
+        .hero p { letter-spacing: 8px; color: #aaa; font-size: 0.9rem; text-transform: uppercase; }
+
+        /* --- EXPANDED CATALOG --- */
+        .container { max-width: 1300px; margin: auto; padding: 100px 20px; }
+        
+        .section-header { text-align: center; margin: 80px 0 50px; }
+        .section-header h2 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 2.8rem; }
+        .header-line { width: 80px; height: 2px; background: var(--gold); margin: 15px auto; }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 35px;
+        }
+
+        .product-card {
+            background: var(--dark-grey);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .product-img {
+            width: 100%; height: 320px;
+            object-fit: cover;
+            transition: 0.6s;
+        }
+        .product-card:hover .product-img { transform: scale(1.1); }
+
+        .product-info {
+            padding: 25px;
+            text-align: center;
+            background: linear-gradient(to top, #000, transparent);
+        }
+
+        .brand { color: var(--gold); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+        .name { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; margin-top: 8px; font-weight: 400; color: #fff; }
+        
+        .whatsapp-btn {
+            display: inline-block; margin-top: 15px; padding: 8px 20px;
+            border: 1px solid var(--gold); color: var(--gold);
+            text-decoration: none; font-size: 0.8rem; border-radius: 50px;
+            transition: 0.3s;
+        }
+        .whatsapp-btn:hover { background: var(--gold); color: #000; }
+
+        /* --- CONTACT & FOOTER --- */
+        .footer {
+            padding: 100px 20px; background: #020202; text-align: center;
+            border-top: 1px solid var(--border);
+        }
+        .footer h3 { font-family: 'Cinzel'; color: var(--gold); font-size: 1.8rem; margin-bottom: 20px; }
+        .contact-info { margin-bottom: 30px; line-height: 2; color: #888; }
+        .contact-info i { color: var(--gold); margin-right: 10px; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .main-logo { width: 250px; height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-glow"></div>
+
+    <nav>
+        <div class="nav-logo">PARADISE SUHAG CORNER</div>
+        <div style="color: var(--gold); font-size: 0.7rem; font-weight: 600;">SITABULDI, NAGPUR</div>
+    </nav>
+
+    <section class="hero">
+        <img src="100201062.jpeg.jpeg" alt="Logo" class="main-logo" data-aos="zoom-in">
+        <div data-aos="fade-up" data-aos-delay="400">
+            <h1>Radiance Redefined</h1>
+            <p>Premium Beauty • Bridal • General Stores</p>
+        </div>
+    </section>
+    <div class="container">
+        
+        <div class="section-header" data-aos="fade-up">
+            <h2>Trending Cosmetics</h2>
+            <div class="header-line"></div>
+        </div>
+        <div class="product-grid">
+            <div class="product-card" data-aos="fade-up">
+                <img src="https://images.unsplash.com/photo-1522338223053-5f07237904a1?q=80&w=600" class="product-img">
+                <div class="product-info"><p class="brand">Lakmé</p><p class="name">9to5 Complexion Care CC Cream</p><a href="#" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Inquire</a></div>
+            </div>
+            <div class="product-card" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1631214503851-a20d3944d373?q=80&w=600" class="product-img">
+                <div class="product-info"><p class="brand">Maybelline</p><p class="name">Fit Me Matte Foundation</p><a href="#" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Inquire</a></div>
+            </div>
+            <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc4033c8?q=80&w=600" class="product-img">
+                <div class="product-info"><p class="brand">Faces Canada</p><p class="name">Weightless Matte Lipstick</p><a href="#" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Inquire</a></div>
+            </div>
+            <div class="product-card" data-aos="fade-up" data-aos-delay="300">
+                <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=600" class="product-img">
+                <div class="product-info"><p class="brand">Sugar</p><p class="name">Matte as Hell Crayon</p><a href="#" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Inquire</a></div>
+            </div>
+        </div>
+
+        <div class="section-header" data-aos="fade-up">
+            <h2>Bridal & Suhag</h2>
+            <div class="header-line"></div>
+        </div>
+        <div class="product-grid">
+            <div class="product-card" data-aos="fade-up">
+                <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?q=80&w=600" class="product-img">
+                <div class="product-info"><p class="brand">Royal</p><p class="name">Designer Bindi Sets</p><a href="#" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Inquire</a></div>
+            </div>
+            <div class="product-card" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1599451912444-12469446d333?q=80&w=600" class="product-img">
+                <div class="product-info"><p class="brand">Heritage</p><p class="name">Traditional Bridal Bangles</p><a href="#" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Inquire</a></div>
+            </div>
+            <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1610471925695-121f18e98341?q=80&w=600" class="product-img">
+                <div class="product-info"><p class="brand">Shringar</p><p class="name">Premium Liquid Sindoor</p><a href="#" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Inquire</a></div>
+            </div>
+        </div>
+
+        <div class="section-header" data-aos="fade-up">
+            <h2>Ayurvedic Hair Care</h2>
+            <div class="header-line"></div>
+        </div>
+        <div class="product-grid">
+            <div class="product-card" data-aos="fade-up">
+                <img src="https://images.unsplash.com/photo-1626783416763-67a92fa557ec?q=80&w=600" class="product-img">
+                <div class="product-info"><p class="brand">Indulekha</p><p class="name">Bringha Hair Oil</p><a href="#" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Inquire</a></div>
+            </div>
+            <div class="product-card" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1601055283742-ce3a69448258?q=80&w=600" class="product-img">
+                <div class="product-info"><p class="brand">Mamaearth</p><p class="name">Onion Hair Fall Oil</p><a href="#" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Inquire</a></div>
+            </div>
+            <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?q=80&w=600" class="product-img">
+                <div class="product-info"><p class="brand">Himalaya</p><p class="name">Purifying Neem Face Wash</p><a href="#" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Inquire</a></div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <h3>Paradise Suhag Corner</h3>
+        <div class="contact-info" data-aos="fade-up">
+            <p><i class="fas fa-map-marker-alt"></i> Shop No. 72, WTC Mall, Variety Square, Sitabuldi, Nagpur</p>
+            <p><i class="fas fa-phone-alt"></i> 082754 04486</p>
+            <p><i class="fas fa-clock"></i> Open Daily: 10:00 AM - 10:00 PM</p>
+        </div>
+        <p style="font-size: 0.7rem; color: #444;">&copy; 2026 Paradise Suhag Corner & General Stores. Nagpur.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200, once: true });
+    </script>
+</body>
+</html>
